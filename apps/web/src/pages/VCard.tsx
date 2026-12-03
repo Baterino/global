@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { assetUrl } from '../lib/assetUrl'
+import { viteApiBaseUrl } from '../lib/viteApiBaseUrl'
 
 interface PublicVCard {
   slug: string
@@ -126,7 +127,8 @@ export function VCard() {
     let cancelled = false
     setState('loading')
 
-    fetch(`/api/card/${encodeURIComponent(slug)}?k=${encodeURIComponent(accessKey)}`)
+    const apiBase = viteApiBaseUrl()
+    fetch(`${apiBase}/api/card/${encodeURIComponent(slug)}?k=${encodeURIComponent(accessKey)}`)
       .then(async (res) => {
         if (res.status === 401) {
           if (!cancelled) setState('unauthorized')
@@ -247,7 +249,7 @@ export function VCard() {
     )
   }
 
-  const vcfUrl = `/api/card/${encodeURIComponent(slug)}/vcf?k=${encodeURIComponent(accessKey)}`
+  const vcfUrl = `${viteApiBaseUrl()}/api/card/${encodeURIComponent(slug)}/vcf?k=${encodeURIComponent(accessKey)}`
 
   return (
     <div className="vcard-page relative min-h-screen overflow-hidden">
