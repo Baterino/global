@@ -11,6 +11,7 @@ import { adminArticlesRouter } from './routes/adminArticles.js'
 import { adminUseCasesRouter } from './routes/adminUseCases.js'
 import { adminMediaRouter } from './routes/adminMedia.js'
 import { publicContentRouter } from './routes/publicContent.js'
+import { cardRouter } from './routes/card.js'
 import { hasResend } from './contact/resendChannel.js'
 import {
   isR2Configured,
@@ -42,6 +43,7 @@ app.use(cors({ origin: true }))
 app.use(express.json({ limit: '2mb' }))
 app.use('/api', greetingRouter)
 app.use('/api', contactRouter)
+app.use('/api/card', cardRouter)
 
 if (hasDatabase()) {
   try {

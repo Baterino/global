@@ -15,6 +15,7 @@ export default {
         label: ["'Inter'", 'ui-sans-serif', 'system-ui', 'sans-serif'],
         nunito: ["'Nunito Sans'", 'ui-sans-serif', 'system-ui', 'sans-serif'],
         publicSans: ["'Public Sans'", 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        gotham: ["'Gotham Book'", "'Inter'", 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         'display-lg': ['3.75rem', { lineHeight: '1.1' }],

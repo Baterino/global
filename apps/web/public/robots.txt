@@ -4,4 +4,8 @@ Allow: /
 # CMS / internal — do not index
 Disallow: /admin
 
+# Private digital cards (QR-only) — do not crawl or index
+Disallow: /*/card/
+Disallow: /card/
+
 Sitemap: https://baterino.com/sitemap.xml

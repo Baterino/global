@@ -2,9 +2,87 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Gotham — same named families as razvanalexander vCard */
+@font-face {
+  font-family: 'Gotham Light';
+  src:
+    url('/fonts/gotham/GothamLight.ttf') format('truetype'),
+    url('/fonts/gotham/Gotham-Light.otf') format('opentype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gotham Book';
+  src: url('/fonts/gotham/GothamBook.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gotham Medium';
+  src: url('/fonts/gotham/GothamMedium.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gotham Bold';
+  src:
+    url('/fonts/gotham/GothamBold.ttf') format('truetype'),
+    url('/fonts/gotham/Gotham-Bold.otf') format('opentype');
+  font-display: swap;
+}
+
+.gotham_light {
+  font-family: 'Gotham Light', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+.gotham_book {
+  font-family: 'Gotham Book', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+.gotham_medium {
+  font-family: 'Gotham Medium', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+.gotham_bold {
+  font-family: 'Gotham Bold', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Digital vCard (from razvanalexander) */
+.vcard-page {
+  background: #ffffff;
+}
+.vcard-glow {
+  position: absolute;
+  inset: 18% 10% auto;
+  height: 280px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.75), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+.vcard-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.vcard-primary {
+  animation: vcard-pulse 2.8s ease-in-out infinite;
+}
+@keyframes vcard-pulse {
+  0%,
+  100% {
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  }
+  50% {
+    box-shadow: 0 22px 52px rgba(0, 0, 0, 0.26);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vcard-primary {
+    animation: none;
+  }
+}
+
 @layer base {
   :root {
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-gotham: 'Gotham Book', 'Inter', ui-sans-serif, system-ui, sans-serif;
     /* Mobile typography scale */
     --text-h1-mobile: 1.5rem;
     --text-h1-mobile-line: 1.2;

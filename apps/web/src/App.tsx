@@ -52,6 +52,7 @@ const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m
 const Unauthorized401 = lazy(() =>
   import('./pages/Unauthorized401').then((m) => ({ default: m.Unauthorized401 }))
 )
+const VCard = lazy(() => import('./pages/VCard').then((m) => ({ default: m.VCard })))
 
 export default function App() {
   return (
@@ -84,6 +85,8 @@ export default function App() {
                 <Route path="use-cases/:projectId" element={<AdminUseCaseForm />} />
                 <Route path="users" element={<AdminUsers />} />
               </Route>
+              {/* Private digital card — QR only (`?k=`). Outside Layout (no nav/footer). */}
+              <Route path="/:locale/card/:slug" element={<VCard />} />
               <Route path="/:locale" element={<Layout />}>
                 <Route index element={<Home />} />
                 <Route path="solutions/residential" element={<SolutionsResidential />} />
