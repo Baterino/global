@@ -292,7 +292,7 @@ export function VCard() {
             {card.lastName}
           </h1>
 
-          <p className="gotham_medium mt-5 text-[11px] uppercase tracking-[0.22em] text-[#555]">
+          <p className="gotham_medium mt-5 text-[15px] uppercase tracking-[0.18em] text-[#555] sm:text-[16px]">
             {card.title}
           </p>
         </header>

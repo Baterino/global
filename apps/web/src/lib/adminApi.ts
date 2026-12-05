@@ -81,7 +81,7 @@ export async function adminLogin(username: string, password: string): Promise<{ 
 
   if (res.status === 401 || code === 'invalid_credentials') {
     throw new Error(
-      'Invalid username or password. The username must match the value in the database (often ADMIN_EMAIL or ADMIN_USERNAME from seed, or "admin").'
+      'Login Failed. Either the password or the username are wrong.'
     )
   }
   if (res.status === 503 || code === 'database_unavailable') {
